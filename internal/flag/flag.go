@@ -1,13 +1,15 @@
 package flag
 
-import "flag"
+import (
+	"flag"
+)
 
 var (
 	VersionFlag bool
 	DebugFlag   bool
 )
 
-func Init() {
+func init() {
 	flag.BoolVar(&VersionFlag, "version", false, "version")
 	flag.BoolVar(&DebugFlag, "debug", false, "debug")
 
