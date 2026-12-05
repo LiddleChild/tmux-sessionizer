@@ -3,6 +3,7 @@ package superlist
 import (
 	"iter"
 	"math"
+	"strings"
 
 	"github.com/LiddleChild/tmux-sessionizer/internal/fuzzyfinder"
 	"github.com/charmbracelet/bubbles/cursor"
@@ -202,6 +203,8 @@ func (m *Model) SetItems(items []ItemGroup) {
 }
 
 func (m *Model) filterItems(pattern string) {
+	pattern = strings.TrimPrefix(pattern, " ")
+
 	if len(pattern) == 0 {
 		m.filteredGroups = m.groups
 		return
